@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roteiro de Viagem</title>
+  <link rel="stylesheet" href="css/viagem.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Roteiro de Viagem</h1>
+      <p class="subtitle">Planejamento por dia, orcamento e mala offline</p>
+    </div>
+    <div class="topbar-actions no-print">
+      <button type="button" id="btn-export" class="btn btn-secondary">Exportar JSON</button>
+      <label class="btn btn-secondary file-label" for="input-import">Importar JSON</label>
+      <input type="file" id="input-import" accept="application/json,.json" hidden>
+      <button type="button" id="btn-print" class="btn btn-primary">Imprimir / PDF</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar no-print">
+      <section class="card">
+        <div class="card-head">
+          <h2>Meus roteiros</h2>
+          <button type="button" id="btn-new-trip" class="btn btn-small btn-primary">Novo</button>
+        </div>
+        <ul id="trip-list" class="trip-list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Novo roteiro</h2>
+        <form id="form-trip" class="stack-form">
+          <label>
+            Destino
+            <input type="text" id="trip-title" required maxlength="80" placeholder="Ex.: Curitiba em Julho">
+          </label>
+          <label>
+            Clima principal
+            <select id="trip-climate">
+              <option value="cidade">Cidade</option>
+              <option value="praia">Praia</option>
+              <option value="frio">Frio</option>
+              <option value="trabalho">Trabalho</option>
+            </select>
+          </label>
+          <label>
+            Dias
+            <input type="number" id="trip-days" min="1" max="30" value="3" required>
+          </label>
+          <label>
+            Orcamento limite (R$)
+            <input type="number" id="trip-budget" min="0" step="10" value="2500" required>
+          </label>
+          <button type="submit" class="btn btn-primary">Criar roteiro</button>
+        </form>
+      </section>
+    </aside>
+
+    <section class="content">
+      <div class="card trip-header">
+        <div>
+          <h2 id="active-trip-title">Roteiro</h2>
+          <p id="active-trip-meta" class="muted"></p>
+        </div>
+        <div class="trip-header-actions no-print">
+          <select id="active-climate-select" aria-label="Clima do roteiro">
+            <option value="cidade">Cidade</option>
+            <option value="praia">Praia</option>
+            <option value="frio">Frio</option>
+            <option value="trabalho">Trabalho</option>
+          </select>
+          <button type="button" id="btn-delete-trip" class="btn btn-danger btn-small">Excluir</button>
+        </div>
+      </div>
+
+      <section class="card budget-card">
+        <div class="budget-stats">
+          <div>
+            <span class="label">Total planejado</span>
+            <strong id="budget-total">R$ 0,00</strong>
+          </div>
+          <div>
+            <span class="label">Limite</span>
+            <strong id="budget-limit">R$ 0,00</strong>
+          </div>
+          <div>
+            <span class="label">Saldo</span>
+            <strong id="budget-remaining">R$ 0,00</strong>
+          </div>
+        </div>
+        <div class="progress-track" aria-label="Uso do orcamento">
+          <div id="budget-bar" class="progress-fill"></div>
+        </div>
+        <div id="category-bars" class="category-grid"></div>
+      </section>
+
+      <div class="tabs no-print" role="tablist">
+        <button type="button" class="tab active" data-tab="itinerary" role="tab" aria-selected="true">Atividades</button>
+        <button type="button" class="tab" data-tab="packing" role="tab" aria-selected="false">Mala inteligente</button>
+      </div>
+
+      <section id="panel-itinerary" class="tab-panel active">
+        <form id="form-activity" class="card activity-form no-print">
+          <h3>Adicionar atividade</h3>
+          <div class="form-grid">
+            <label>
+              Dia
+              <input type="number" id="act-day" min="1" max="30" value="1" required>
+            </label>
+            <label>
+              Horario
+              <input type="time" id="act-time" value="09:00" required>
+            </label>
+            <label>
+              Categoria
+              <select id="act-category">
+                <option value="Transporte">Transporte</option>
+                <option value="Hospedagem">Hospedagem</option>
+                <option value="Alimentacao">Alimentacao</option>
+                <option value="Passeio">Passeio</option>
+              </select>
+            </label>
+            <label>
+              Custo estimado (R$)
+              <input type="number" id="act-cost" min="0" step="0.5" value="0">
+            </label>
+            <label class="span-2">
+              Atividade
+              <input type="text" id="act-title" required maxlength="100" placeholder="Ex.: Cafe da manha na padaria">
+            </label>
+            <label class="span-2">
+              Endereco
+              <input type="text" id="act-address" maxlength="120" placeholder="Ex.: Rua das Flores, 120">
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary">Adicionar ao dia</button>
+        </form>
+
+        <div id="days-container" class="days-container"></div>
+      </section>
+
+      <section id="panel-packing" class="tab-panel">
+        <div class="card">
+          <div class="packing-head">
+            <div>
+              <h3>Checklist de mala</h3>
+              <p id="packing-summary" class="muted"></p>
+            </div>
+            <div class="packing-controls no-print">
+              <button type="button" id="btn-regenerate-pack" class="btn btn-secondary btn-small">Recalcular por clima e dias</button>
+            </div>
+          </div>
+          <form id="form-pack-item" class="inline-form no-print">
+            <input type="text" id="pack-item-input" maxlength="80" placeholder="Adicionar item extra...">
+            <button type="submit" class="btn btn-primary btn-small">Incluir</button>
+          </form>
+          <ul id="packing-list" class="packing-list"></ul>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/packing-rules.js"></script>
+  <script src="js/presets.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

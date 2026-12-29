@@ -4,7 +4,12 @@
   const STORAGE_KEY = "roteiro_viagem_v1";
   const MAX_IMPORT_BYTES = 1024 * 1024;
   const VALID_CLIMATES = new Set(["cidade", "praia", "frio", "trabalho"]);
-  const VALID_CATEGORIES = new Set(["Transporte", "Hospedagem", "Alimentacao", "Passeio"]);
+  const VALID_CATEGORIES = new Set(["Transporte", "Hospedagem", "Alimentação", "Passeio"]);
+
+  function normalizeCategory(cat) {
+    if (cat === "Alimentacao") return "Alimentação";
+    return VALID_CATEGORIES.has(cat) ? cat : "Passeio";
+  }
 
   function sanitizeText(value, maxLen) {
     if (typeof value !== "string") return "";
@@ -29,7 +34,7 @@
             id: sanitizeText(a.id, 60) || "act-" + Math.random().toString(36).slice(2, 8),
             day: Math.max(1, Math.min(30, Math.floor(Number(a.day) || 1))),
             time: /^\d{2}:\d{2}$/.test(a.time || "") ? a.time : "09:00",
-            category: VALID_CATEGORIES.has(a.category) ? a.category : "Passeio",
+            category: normalizeCategory(a.category),
             title: actTitle,
             address: sanitizeText(a.address, 120),
             cost: Math.max(0, Number(a.cost) || 0)
@@ -99,11 +104,11 @@
     }
     const parsed = JSON.parse(text);
     if (!parsed || !Array.isArray(parsed.trips)) {
-      throw new Error("Formato JSON invalido.");
+      throw new Error("Formato JSON inválido.");
     }
     const trips = parsed.trips.map(validateTrip).filter(Boolean);
     if (trips.length === 0) {
-      throw new Error("Nenhum roteiro valido encontrado.");
+      throw new Error("Nenhum roteiro válido encontrado.");
     }
     return { activeId: trips[0].id, trips: trips };
   }

@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const CATEGORIES = ["Transporte", "Hospedagem", "Alimentacao", "Passeio"];
+  const CATEGORIES = ["Transporte", "Hospedagem", "Alimentação", "Passeio"];
   const CLIMATE_LABELS = {
     cidade: "Cidade",
     praia: "Praia",
@@ -67,7 +67,7 @@
   }
 
   function renderBudget(trip) {
-    const totals = { Transporte: 0, Hospedagem: 0, Alimentacao: 0, Passeio: 0 };
+    const totals = { Transporte: 0, Hospedagem: 0, "Alimentação": 0, Passeio: 0 };
     let total = 0;
     trip.activities.forEach(function (act) {
       const c = Number(act.cost) || 0;
@@ -89,10 +89,10 @@
 
     const catContainer = document.getElementById("category-bars");
     const boxes = CATEGORIES.map(function (cat) {
-      const div = document.createElement("div");
-      div.className = "cat-box";
+      const div = document.createElement("span");
+      div.className = "cat-item";
       const lbl = document.createElement("span");
-      lbl.textContent = cat;
+      lbl.textContent = cat + ":";
       const val = document.createElement("strong");
       val.textContent = formatBRL(totals[cat] || 0);
       div.appendChild(lbl);
@@ -121,7 +121,7 @@
       const dayTotal = items.reduce(function (sum, item) { return sum + (Number(item.cost) || 0); }, 0);
 
       const card = document.createElement("article");
-      card.className = "day-card";
+      card.className = "day-section";
 
       const head = document.createElement("div");
       head.className = "day-head";
@@ -163,7 +163,7 @@
         badge.className = "act-badge";
         badge.textContent = act.category;
         metaEl.appendChild(badge);
-        metaEl.appendChild(document.createTextNode(act.address || "Endereco nao informado"));
+        metaEl.appendChild(document.createTextNode(act.address || "Endereço não informado"));
 
         info.appendChild(titleEl);
         info.appendChild(metaEl);
@@ -310,7 +310,7 @@
       state.trips = state.trips.filter(function (t) { return t.id !== active.id; });
       state.activeId = state.trips[0].id;
       persistAndRender();
-      showToast("Roteiro excluido.");
+      showToast("Roteiro excluído.");
     });
 
     document.getElementById("form-activity").addEventListener("submit", function (e) {

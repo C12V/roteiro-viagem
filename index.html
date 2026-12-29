@@ -7,30 +7,33 @@
   <link rel="stylesheet" href="css/viagem.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <h1>Roteiro de Viagem</h1>
-      <p class="subtitle">Planejamento por dia, orcamento e mala offline</p>
-    </div>
-    <div class="topbar-actions no-print">
-      <button type="button" id="btn-export" class="btn btn-secondary">Exportar JSON</button>
-      <label class="btn btn-secondary file-label" for="input-import">Importar JSON</label>
-      <input type="file" id="input-import" accept="application/json,.json" hidden>
-      <button type="button" id="btn-print" class="btn btn-primary">Imprimir / PDF</button>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand">
+        <span class="kicker">Caderno de Viagem · Guia Offline</span>
+        <h1>Roteiro de Viagem</h1>
+        <p class="subtitle">Planejamento por dia, orçamento e mala inteligente</p>
+      </div>
+      <div class="topbar-actions no-print">
+        <button type="button" id="btn-export" class="btn btn-secondary">Exportar JSON</button>
+        <label class="btn btn-secondary file-label" for="input-import">Importar JSON</label>
+        <input type="file" id="input-import" accept="application/json,.json" hidden>
+        <button type="button" id="btn-print" class="btn btn-primary">Imprimir / PDF</button>
+      </div>
     </div>
   </header>
 
   <main class="layout">
     <aside class="sidebar no-print">
-      <section class="card">
-        <div class="card-head">
+      <section class="side-block">
+        <div class="side-head">
           <h2>Meus roteiros</h2>
-          <button type="button" id="btn-new-trip" class="btn btn-small btn-primary">Novo</button>
+          <button type="button" id="btn-new-trip" class="btn btn-small btn-secondary">Novo</button>
         </div>
         <ul id="trip-list" class="trip-list"></ul>
       </section>
 
-      <section class="card">
+      <section class="side-block">
         <h2>Novo roteiro</h2>
         <form id="form-trip" class="stack-form">
           <label>
@@ -51,7 +54,7 @@
             <input type="number" id="trip-days" min="1" max="30" value="3" required>
           </label>
           <label>
-            Orcamento limite (R$)
+            Orçamento limite (R$)
             <input type="number" id="trip-budget" min="0" step="10" value="2500" required>
           </label>
           <button type="submit" class="btn btn-primary">Criar roteiro</button>
@@ -60,42 +63,45 @@
     </aside>
 
     <section class="content">
-      <div class="card trip-header">
-        <div>
-          <h2 id="active-trip-title">Roteiro</h2>
-          <p id="active-trip-meta" class="muted"></p>
+      <header class="trip-dossier">
+        <div class="trip-dossier-top">
+          <div>
+            <span class="dossier-eyebrow">Itinerário selecionado</span>
+            <h2 id="active-trip-title">Roteiro</h2>
+            <p id="active-trip-meta" class="muted"></p>
+          </div>
+          <div class="trip-header-actions no-print">
+            <select id="active-climate-select" aria-label="Clima do roteiro">
+              <option value="cidade">Cidade</option>
+              <option value="praia">Praia</option>
+              <option value="frio">Frio</option>
+              <option value="trabalho">Trabalho</option>
+            </select>
+            <button type="button" id="btn-delete-trip" class="btn btn-danger btn-small">Excluir</button>
+          </div>
         </div>
-        <div class="trip-header-actions no-print">
-          <select id="active-climate-select" aria-label="Clima do roteiro">
-            <option value="cidade">Cidade</option>
-            <option value="praia">Praia</option>
-            <option value="frio">Frio</option>
-            <option value="trabalho">Trabalho</option>
-          </select>
-          <button type="button" id="btn-delete-trip" class="btn btn-danger btn-small">Excluir</button>
-        </div>
-      </div>
 
-      <section class="card budget-card">
-        <div class="budget-stats">
-          <div>
-            <span class="label">Total planejado</span>
-            <strong id="budget-total">R$ 0,00</strong>
+        <div class="dossier-budget">
+          <div class="budget-stats">
+            <div>
+              <span class="label">Total planejado</span>
+              <strong id="budget-total">R$ 0,00</strong>
+            </div>
+            <div>
+              <span class="label">Limite</span>
+              <strong id="budget-limit">R$ 0,00</strong>
+            </div>
+            <div>
+              <span class="label">Saldo</span>
+              <strong id="budget-remaining">R$ 0,00</strong>
+            </div>
           </div>
-          <div>
-            <span class="label">Limite</span>
-            <strong id="budget-limit">R$ 0,00</strong>
+          <div class="progress-track" aria-label="Uso do orçamento">
+            <div id="budget-bar" class="progress-fill"></div>
           </div>
-          <div>
-            <span class="label">Saldo</span>
-            <strong id="budget-remaining">R$ 0,00</strong>
-          </div>
+          <div id="category-bars" class="category-strip"></div>
         </div>
-        <div class="progress-track" aria-label="Uso do orcamento">
-          <div id="budget-bar" class="progress-fill"></div>
-        </div>
-        <div id="category-bars" class="category-grid"></div>
-      </section>
+      </header>
 
       <div class="tabs no-print" role="tablist">
         <button type="button" class="tab active" data-tab="itinerary" role="tab" aria-selected="true">Atividades</button>
@@ -103,7 +109,7 @@
       </div>
 
       <section id="panel-itinerary" class="tab-panel active">
-        <form id="form-activity" class="card activity-form no-print">
+        <form id="form-activity" class="activity-form no-print">
           <h3>Adicionar atividade</h3>
           <div class="form-grid">
             <label>
@@ -111,7 +117,7 @@
               <input type="number" id="act-day" min="1" max="30" value="1" required>
             </label>
             <label>
-              Horario
+              Horário
               <input type="time" id="act-time" value="09:00" required>
             </label>
             <label>
@@ -119,7 +125,7 @@
               <select id="act-category">
                 <option value="Transporte">Transporte</option>
                 <option value="Hospedagem">Hospedagem</option>
-                <option value="Alimentacao">Alimentacao</option>
+                <option value="Alimentação">Alimentação</option>
                 <option value="Passeio">Passeio</option>
               </select>
             </label>
@@ -129,10 +135,10 @@
             </label>
             <label class="span-2">
               Atividade
-              <input type="text" id="act-title" required maxlength="100" placeholder="Ex.: Cafe da manha na padaria">
+              <input type="text" id="act-title" required maxlength="100" placeholder="Ex.: Café da manhã na padaria">
             </label>
             <label class="span-2">
-              Endereco
+              Endereço
               <input type="text" id="act-address" maxlength="120" placeholder="Ex.: Rua das Flores, 120">
             </label>
           </div>
@@ -143,7 +149,7 @@
       </section>
 
       <section id="panel-packing" class="tab-panel">
-        <div class="card">
+        <div class="packing-sheet">
           <div class="packing-head">
             <div>
               <h3>Checklist de mala</h3>

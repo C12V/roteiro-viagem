@@ -6,7 +6,7 @@
     return [
       {
         id: "trip-florianopolis-exemplo",
-        title: "Florianopolis - Fim de Semana",
+        title: "Florianópolis - Fim de Semana",
         climate: "cidade",
         days: 3,
         budgetLimit: 1800,
@@ -17,16 +17,16 @@
             time: "10:00",
             category: "Transporte",
             title: "Chegada e retirada do carro",
-            address: "Aeroporto Hercilio Luz",
+            address: "Aeroporto Hercílio Luz",
             cost: 320
           },
           {
             id: "act-2",
             day: 1,
             time: "13:00",
-            category: "Alimentacao",
-            title: "Almoco no Mercado Publico",
-            address: "Centro, Florianopolis",
+            category: "Alimentação",
+            title: "Almoço no Mercado Público",
+            address: "Centro, Florianópolis",
             cost: 110
           },
           {
@@ -35,7 +35,7 @@
             time: "15:00",
             category: "Hospedagem",
             title: "Check-in na pousada",
-            address: "Lagoa da Conceicao",
+            address: "Lagoa da Conceição",
             cost: 680
           },
           {
@@ -51,9 +51,9 @@
             id: "act-5",
             day: 2,
             time: "19:30",
-            category: "Alimentacao",
+            category: "Alimentação",
             title: "Jantar com frutos do mar",
-            address: "Ribeirao da Ilha",
+            address: "Ribeirão da Ilha",
             cost: 185
           },
           {
@@ -61,8 +61,8 @@
             day: 3,
             time: "11:00",
             category: "Passeio",
-            title: "Passeio pelo centrinho de Santo Antonio",
-            address: "Santo Antonio de Lisboa",
+            title: "Passeio pelo centrinho de Santo Antônio",
+            address: "Santo Antônio de Lisboa",
             cost: 45
           }
         ],

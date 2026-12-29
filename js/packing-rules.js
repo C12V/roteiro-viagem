@@ -6,8 +6,8 @@
     { name: "Carregador de celular e cabo", scale: "fixed" },
     { name: "Escova e pasta de dente", scale: "fixed" },
     { name: "Desodorante", scale: "fixed" },
-    { name: "Remedio de uso continuo", scale: "fixed" },
-    { name: "Roupas intimas", scale: "days" },
+    { name: "Remédio de uso contínuo", scale: "fixed" },
+    { name: "Roupas íntimas", scale: "days" },
     { name: "Pares de meia", scale: "days" },
     { name: "Camisetas", scale: "days" }
   ];
@@ -15,34 +15,34 @@
   const CLIMATE_ITEMS = {
     praia: [
       { name: "Protetor solar FPS 50", scale: "fixed" },
-      { name: "Oculos de sol", scale: "fixed" },
+      { name: "Óculos de sol", scale: "fixed" },
       { name: "Chinelos", scale: "fixed" },
       { name: "Roupas de banho", scale: "halfDays" },
       { name: "Toalha de praia", scale: "fixed" },
-      { name: "Bone ou chapeu", scale: "fixed" }
+      { name: "Boné ou chapéu", scale: "fixed" }
     ],
     frio: [
       { name: "Casaco pesado", scale: "fixed" },
-      { name: "Segunda pele termica", scale: "halfDays" },
+      { name: "Segunda pele térmica", scale: "halfDays" },
       { name: "Cachecol e luvas", scale: "fixed" },
       { name: "Gorro", scale: "fixed" },
-      { name: "Calcas quentes", scale: "halfDays" },
+      { name: "Calças quentes", scale: "halfDays" },
       { name: "Hidratante labial", scale: "fixed" }
     ],
     cidade: [
-      { name: "Tenis confortavel", scale: "fixed" },
+      { name: "Tênis confortável", scale: "fixed" },
       { name: "Mochila pequena de passeio", scale: "fixed" },
       { name: "Guarda-chuva compacto", scale: "fixed" },
-      { name: "Calcas leves", scale: "halfDays" },
+      { name: "Calças leves", scale: "halfDays" },
       { name: "Jaqueta corta-vento", scale: "fixed" }
     ],
     trabalho: [
       { name: "Notebook e carregador", scale: "fixed" },
       { name: "Adaptador de tomada", scale: "fixed" },
       { name: "Camisas sociais", scale: "days" },
-      { name: "Calca social", scale: "halfDays" },
+      { name: "Calça social", scale: "halfDays" },
       { name: "Sapato fechado", scale: "fixed" },
-      { name: "Cracha / cartoes", scale: "fixed" }
+      { name: "Crachá / cartões", scale: "fixed" }
     ]
   };
 
